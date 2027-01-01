@@ -6,6 +6,12 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 14
+    groups:
+      # react-dom requires the matching react version, so update them together
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
 
   - package-ecosystem: "docker"
     directory: "/"
