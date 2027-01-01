@@ -1,0 +1,1 @@
+ALTER TABLE "lists" ADD COLUMN "icon" varchar(32);

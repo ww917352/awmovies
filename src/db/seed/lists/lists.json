@@ -1,5 +1,14 @@
 [
   {
+    "slug": "james-bond",
+    "title": "James Bond",
+    "description": "All 25 official Eon films from Dr. No to No Time to Die, grouped by the actor playing 007, plus the two unofficial ones.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_James_Bond_films",
+    "kind": "films",
+    "films": "james-bond.json",
+    "icon": "walther-ppk"
+  },
+  {
     "slug": "owned",
     "title": "Movies I Own",
     "description": "Every film in the catalog you own on DVD, Blu-ray or digital.",

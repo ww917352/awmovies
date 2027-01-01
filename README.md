@@ -125,18 +125,24 @@ list of sublists, nested under its `lists` key, in display order):
 A films list with `"rule": "owned"` is computed per logged-in user: every film
 they've marked as owned in any format.
 
+A list's optional `icon` replaces the default icon on its card; the names are
+`listIconValues` in `src/db/schema.ts`, drawn in `src/components/ui/icons.tsx`.
+
 A films list without a rule holds a fixed set of films, read from the file its
 `films` key names in `src/db/seed/lists/` (e.g. `bbc-21st-century-100.json`).
 That file is an array of films in display order, each with an optional `rank`
-(tied films share one). An entry with only `title`, `releaseYear` and `rank`
-refers to a film in an award file; any other entry carries the film's full
-data, like an award winner, and adds a list-only film to the catalog. The seed
-refuses a film that's listed twice, an entry with some film data but no
-`directors`, and full data for a film that's in an award file (its data lives
-there). List-only films get a detail page and watched/owned status and appear
-on the Movies page under their release year, but have no award wins, so they
-don't appear on the Awards tab or count toward award progress. A film dropped
-from every list keeps its row (and users' status); the seed warns about it.
+(tied films share one) and an optional `section`, the heading the film is
+listed under (e.g. the actors' periods in `james-bond.json`). An entry with
+only `title`, `releaseYear`, `rank` and `section` refers to a film in an award
+file; any other entry carries the film's full data, like an award winner, and
+adds a list-only film to the catalog. The seed refuses a film that's listed
+twice, an entry with some film data but no `directors`, and full data for a
+film that's in an award file (its data lives there).
+
+List-only films get a detail page and watched/owned status and appear on the
+Movies page under their release year, but have no award wins, so they don't
+appear on the Awards tab or count toward award progress. A film dropped from
+every list keeps its row (and users' status); the seed warns about it.
 
 ### Posters and photos
 

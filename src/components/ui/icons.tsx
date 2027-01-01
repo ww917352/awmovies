@@ -64,3 +64,13 @@ export const ChevronLeft = icon(<path d="M15 5l-7 7 7 7" />, 2.2);
 export const ChevronRight = icon(<path d="M9 5l7 7-7 7" />, 2.2);
 export const CheckIcon = icon(<path d="M5 12.5l4.5 4.5L19 7.5" />, 2.6);
 export const XIcon = icon(<path d="M6 6l12 12M18 6L6 18" />, 2);
+
+// James Bond's Walther PPK, as a filled silhouette: the trigger guard and the
+// slide's serrations are cut out of the shape.
+export function WaltherPpkIcon({ className = 'w-6 h-6' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" fillRule="evenodd" aria-hidden>
+      <path d="M2.6 5.6h.5l.3-.8h.9l.2.8h13.1l.3-.7h1l.3.7h.5l.9-.9 1.2.5-.5 1.7.3 1.7 1.2.7-.2.7-1.9.1c-.2 1.3.1 2.5.6 3.8l1.5 4.6c.2.6-.1 1.1-.7 1.1h-5.9c-.5 0-.8-.3-1-.7l-1.6-4.3H11c-1.5 0-2.4-.9-2.5-2.4l-.1-1.6H3.1c-.6 0-1-.4-1-1V6.1c0-.3.2-.5.5-.5zM9.7 10.6l.1 1.5c0 .8.5 1.2 1.3 1.2h2l-.8-2.7h-.8c0 .7.2 1.2.6 1.7l-.7.3c-.5-.6-.7-1.2-.7-2zM16.1 6.5v2.3h.6V6.5zM17.3 6.5v2.3h.6V6.5zM18.5 6.5v2.3h.6V6.5zM3.4 8.5v.5h9.8v-.5z" />
+    </svg>
+  );
+}
