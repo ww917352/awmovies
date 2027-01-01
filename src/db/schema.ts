@@ -164,6 +164,7 @@ export const directors = pgTable('directors', {
 
 export const listKindValues = ['films', 'lists'] as const;
 export const listRuleValues = ['owned'] as const;
+export const listIconValues = ['walther-ppk'] as const;
 
 // A list holds either films (kind 'films') or other lists (kind 'lists'),
 // nested via parentId — a 'lists' list's sublists are the rows pointing at
@@ -171,7 +172,9 @@ export const listRuleValues = ['owned'] as const;
 // 'owned' is every film the logged-in user has an owned format for (see
 // getListFilms in queries.ts). A films list without a rule holds a fixed set
 // of films in listFilms. A list with a `directorId` is that director's
-// filmography. Lists are defined in src/db/seed/lists/.
+// filmography. `icon` names a special icon for the list's card (see
+// ListCard.tsx); null shows the default one. Lists are defined in
+// src/db/seed/lists/.
 export const lists = pgTable(
   'lists',
   {
@@ -182,6 +185,7 @@ export const lists = pgTable(
     sourceUrl: text('source_url'),
     kind: varchar('kind', { length: 8, enum: listKindValues }).notNull(),
     rule: varchar('rule', { length: 16, enum: listRuleValues }),
+    icon: varchar('icon', { length: 32, enum: listIconValues }),
     parentId: integer('parent_id').references((): AnyPgColumn => lists.id, { onDelete: 'cascade' }),
     directorId: integer('director_id').references(() => directors.id, { onDelete: 'set null' }),
     position: integer('position').notNull().default(0),

@@ -43,7 +43,8 @@ type SeedDirector = {
 // Nested: a 'lists' entry's `lists` are its sublists, in display order. A
 // films entry without a `rule` names a `films` file in src/db/seed/lists/
 // holding its films, in display order. A `director` makes the list that
-// director's filmography, with the director shown as its header.
+// director's filmography, with the director shown as its header. An `icon`
+// replaces the default icon on the list's card.
 type SeedList = {
   slug: string;
   title: string;
@@ -51,6 +52,7 @@ type SeedList = {
   sourceUrl?: string;
   kind: (typeof schema.listKindValues)[number];
   rule?: (typeof schema.listRuleValues)[number];
+  icon?: (typeof schema.listIconValues)[number];
   films?: string;
   lists?: SeedList[];
   director?: SeedDirector;
@@ -221,6 +223,9 @@ async function main() {
 
     async function upsertLists(entries: SeedList[], parentId: number | null) {
       for (const [position, entry] of entries.entries()) {
+        if (entry.icon && !schema.listIconValues.includes(entry.icon)) {
+          throw new Error(`List "${entry.slug}" has unknown icon "${entry.icon}"`);
+        }
         if (entry.kind !== 'lists' && entry.lists?.length) {
           throw new Error(`List "${entry.slug}" has sublists but kind "${entry.kind}"`);
         }
@@ -233,6 +238,7 @@ async function main() {
           sourceUrl: entry.sourceUrl ?? null,
           kind: entry.kind,
           rule: entry.rule ?? null,
+          icon: entry.icon ?? null,
           parentId,
           directorId: entry.director ? (await upsertDirector(entry.director)).id : null,
           position,
