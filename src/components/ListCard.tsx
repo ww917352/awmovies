@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import type { ListSummary } from '@/db/queries';
 import { lifeYears } from './DirectorHeader';
-import { ChevronRight, ListsIcon } from './ui/icons';
+import { ChevronRight, ListsIcon, WaltherPpkIcon } from './ui/icons';
 import { isAllowedImage, sizedImage } from './Poster';
+
+const LIST_ICONS = { 'walther-ppk': WaltherPpkIcon } satisfies Record<NonNullable<ListSummary['icon']>, unknown>;
 
 function countLabel(list: ListSummary): string {
   if (list.itemCount === null) return 'Log in to see';
@@ -13,6 +15,7 @@ function countLabel(list: ListSummary): string {
 // One list in a grouped card of lists (wrap them in <ListCards>).
 export default function ListCard({ list }: { list: ListSummary }) {
   const { director } = list;
+  const SpecialIcon = list.icon && LIST_ICONS[list.icon];
   return (
     <Link href={`/lists/${list.slug}`} prefetch={false} className="flex items-center gap-3 px-4 py-3 hover:bg-card-2">
       {director?.photoUrl && isAllowedImage(director.photoUrl) ? (
@@ -25,7 +28,7 @@ export default function ListCard({ list }: { list: ListSummary }) {
         />
       ) : (
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-tint-soft text-tint">
-          <ListsIcon className="w-6 h-6" />
+          {SpecialIcon ? <SpecialIcon className="w-9 h-9" /> : <ListsIcon className="w-6 h-6" />}
         </span>
       )}
       <span className="min-w-0 flex-1">

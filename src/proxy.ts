@@ -75,11 +75,14 @@ export function proxy(req: NextRequest) {
   }
 
   // Forward the nonce as a request header so Server Components (layout.tsx)
-  // can read it via next/headers and apply it to our own inline script;
-  // Next.js also auto-detects the nonce from the response CSP header below
-  // and applies it to its own injected hydration scripts.
+  // can read it via next/headers and apply it to our own inline script.
+  // Next.js takes the nonce for its own inline scripts from the CSP on the
+  // *request*, so that has to be forwarded too. `next start` copies response
+  // headers onto the request and hides a missing one; Vercel does not, and
+  // there the browser blocks those scripts and no page hydrates.
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('Content-Security-Policy', csp);
 
   const res = NextResponse.next({ request: { headers: requestHeaders } });
   res.headers.set('Content-Security-Policy', csp);
